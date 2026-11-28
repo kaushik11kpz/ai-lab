@@ -20,16 +20,10 @@
 from dotenv import load_dotenv
 import os
 from openai import OpenAI
-
-load_dotenv()
-
-client = OpenAI(
-    base_url="https://integrate.api.nvidia.com/v1",
-    api_key=os.getenv("MISTRAL_API_KEY")
-)
+from client import client, MODEL
 
 response = client.chat.completions.create(
-    model="mistralai/mistral-large-4-1t-a52b",  # Example model ID
+    model=MODEL,  # Example model IDD
     messages=[
         {
             "role": "user",
